@@ -1,7 +1,7 @@
 /*
  * SPDX-FileCopyrightText: 2024 zx
  *
- * SPDX-License-Identifier: CC0-1.0
+ * SPDX-License-Identifier: MIT
  *
  * Buzzer driver — PWM via LEDC.
  *

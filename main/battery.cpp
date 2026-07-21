@@ -1,7 +1,7 @@
 /*
  * SPDX-FileCopyrightText: 2024 zx
  *
- * SPDX-License-Identifier: CC0-1.0
+ * SPDX-License-Identifier: MIT
  *
  * Battery voltage reader — ADC1_CH0 (GPIO1) with voltage divider.
  *

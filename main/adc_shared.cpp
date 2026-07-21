@@ -1,7 +1,7 @@
 /*
  * SPDX-FileCopyrightText: 2024 zx
  *
- * SPDX-License-Identifier: CC0-1.0
+ * SPDX-License-Identifier: MIT
  *
  * Shared ADC1 oneshot unit — hall sensor (CH7) and battery (CH0)
  * share the same ADC1 unit to avoid "adc1 is already in use".

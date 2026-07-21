@@ -1,7 +1,7 @@
 /*
  * SPDX-FileCopyrightText: 2024 zx
  *
- * SPDX-License-Identifier: CC0-1.0
+ * SPDX-License-Identifier: MIT
  *
  * Hall sensor driver — JSM601 linear hall effect sensor on ADC1_CH7 (GPIO8).
  */
