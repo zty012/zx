@@ -1,0 +1,38 @@
+dependencies:
+  espressif/cjson:
+    component_hash: e788323270d90738662d66fffa910bfe1fba019bba087f01557e70c40485b469
+    dependencies:
+    - name: idf
+      require: private
+      version: '>=5.0'
+    source:
+      registry_url: https://components.espressif.com/
+      type: service
+    version: 1.7.19~2
+  idf:
+    source:
+      type: idf
+    version: 6.0.1
+  lovyangfx:
+    component_hash: f61c05673b97160de4e7fd5e0c039ee8fb97391e3e15355ca5f29d8d31f14e70
+    dependencies: []
+    source:
+      git: https://github.com/lovyan03/LovyanGFX
+      path: .
+      type: git
+    version: 4e689dba65135c2d91b180dc0a27a3cedebcfb5e
+  lvgl/lvgl:
+    component_hash: 184e532558c1c45fefed631f3e235423d22582aafb4630f3e8885c35281a49ae
+    dependencies: []
+    source:
+      registry_url: https://components.espressif.com/
+      type: service
+    version: 9.5.0
+direct_dependencies:
+- espressif/cjson
+- idf
+- lovyangfx
+- lvgl/lvgl
+manifest_hash: fecf171f0611b561f4178f55afb1d1fb24293148e3d0e1f989f9f809cfc84a98
+target: esp32s3
+version: 3.0.0

@@ -1,0 +1,225 @@
+menu "zx"
+
+    menu "LCD 显示屏 (ST7796)"
+        config ZX_LCD_DC_GPIO
+            int "LCD DC (数据/命令选择)"
+            default 9
+            help
+                GPIO 引脚，控制 LCD 数据/命令选择。
+                连接: FPC1(ST7796)-RS
+                类型: 输出
+
+        config ZX_LCD_CS_GPIO
+            int "LCD CS (SPI 片选)"
+            default 10
+            help
+                GPIO 引脚，LCD SPI 片选信号。
+                连接: FPC1(ST7796)-/CS
+                类型: 输出
+
+        config ZX_LCD_MOSI_GPIO
+            int "LCD MOSI (SPI 数据)"
+            default 11
+            help
+                GPIO 引脚，LCD SPI 数据线。
+                连接: FPC1(ST7796)-SDA
+                类型: 输出
+
+        config ZX_LCD_SCLK_GPIO
+            int "LCD SCLK (SPI 时钟)"
+            default 12
+            help
+                GPIO 引脚，LCD SPI 时钟线。
+                连接: FPC1(ST7796)-/WR
+                类型: 输出
+
+        config ZX_LCD_RST_GPIO
+            int "LCD RST (硬件复位)"
+            default 13
+            help
+                GPIO 引脚，LCD 硬件复位信号。
+                连接: FPC1(ST7796)-/RESET
+                类型: 输出
+
+        config ZX_LCD_BL_GPIO
+            int "LCD BL (背光 PWM)"
+            default 14
+            help
+                GPIO 引脚，LCD 背光 PWM 控制。
+                连接: R6 → Q2(G极) → LCD_LEDK
+                类型: 输出
+    endmenu
+
+    menu "触摸屏 (GT911)"
+        config ZX_TP_INT_GPIO
+            int "TP INT (触摸中断)"
+            default 4
+            help
+                GPIO 引脚，触摸屏中断信号。
+                连接: FPC2(触控)-INT
+                类型: 输入
+
+        config ZX_TP_RST_GPIO
+            int "TP RST (触摸复位)"
+            default 5
+            help
+                GPIO 引脚，触摸屏复位信号。
+                连接: FPC2(触控)-RST
+                类型: 输出
+    endmenu
+
+    menu "I2C 总线"
+        config ZX_I2C_SDA_GPIO
+            int "I2C SDA (数据线)"
+            default 6
+            help
+                GPIO 引脚，I2C 数据线。
+                连接: FPC2(触控)-SDA、I2C上拉R10、U4(IP5306)
+                类型: 双向
+
+        config ZX_I2C_SCL_GPIO
+            int "I2C SCL (时钟线)"
+            default 7
+            help
+                GPIO 引脚，I2C 时钟线。
+                连接: FPC2(触控)-SCL、I2C上拉R13、U4(IP5306)
+                类型: 输出
+    endmenu
+
+    menu "TF 卡 (SD Card)"
+        config ZX_SD_MOSI_GPIO
+            int "SD MOSI (SPI 数据输出)"
+            default 17
+            help
+                GPIO 引脚，TF 卡 SPI-MOSI 信号。
+                连接: CARD1(TF)-CMD
+                类型: 输出
+
+        config ZX_SD_MISO_GPIO
+            int "SD MISO (SPI 数据输入)"
+            default 18
+            help
+                GPIO 引脚，TF 卡 SPI-MISO 信号。
+                连接: CARD1(TF)-DAT0
+                类型: 输入
+
+        config ZX_SD_SCLK_GPIO
+            int "SD SCLK (SPI 时钟)"
+            default 21
+            help
+                GPIO 引脚，TF 卡 SPI 时钟信号。
+                连接: CARD1(TF)-CLK
+                类型: 输出
+
+        config ZX_SD_CS_GPIO
+            int "SD CS (SPI 片选)"
+            default 38
+            help
+                GPIO 引脚，TF 卡 SPI 片选信号。
+                连接: CARD1(TF)-CD/DAT3
+                类型: 输出
+
+        config ZX_SD_CD_GPIO
+            int "SD CD (卡检测)"
+            default 2
+            help
+                GPIO 引脚，TF 卡检测信号。
+                连接: CARD1(TF)-CD
+                类型: 输入
+    endmenu
+
+    menu "GNSS 模块 (ATGM336H)"
+        config ZX_GNSS_RST_GPIO
+            int "GNSS RST (复位)"
+            default 39
+            help
+                GPIO 引脚，GNSS 模块复位信号。
+                连接: U5(ATGM336H)-NRESET
+                类型: 输出
+
+        config ZX_GNSS_EN_GPIO
+            int "GNSS EN (使能)"
+            default 40
+            help
+                GPIO 引脚，GNSS 模块使能控制。
+                连接: U5(ATGM336H)-ON/OFF
+                类型: 输出
+    endmenu
+
+    menu "电源管理 (IP5306)"
+        config ZX_PMU_IRQ_GPIO
+            int "PMU IRQ (电源中断)"
+            default 16
+            help
+                GPIO 引脚，电源管理 IC 中断输入。
+                连接: U4(IP5306)-LED3
+                类型: 输入
+    endmenu
+
+    menu "蜂鸣器 (Buzzer)"
+        config ZX_BUZZ_GPIO
+            int "BUZZ (蜂鸣器 PWM)"
+            default 15
+            help
+                GPIO 引脚，蜂鸣器 PWM 控制。
+                连接: Q1(BUZZER驱动)-G极、R7下拉
+                类型: 输出
+    endmenu
+
+    menu "霍尔传感器 (Hall Sensor)"
+        config ZX_HALL_GPIO
+            int "HALL (霍尔传感器 ADC)"
+            default 8
+            help
+                GPIO 引脚，霍尔传感器 ADC 输入。
+                连接: U3(JSM601)-VOUT
+                类型: 输入
+    endmenu
+
+    menu "KDE Connect"
+        config ZX_KDECONNECT_DEVICE_NAME
+            string "Default device name"
+            default "zx"
+            help
+                KDE Connect 中显示的默认设备名称。用户可在设置中修改。
+
+        config ZX_KDECONNECT_TCP_PORT
+            int "TCP port"
+            range 1714 1764
+            default 1716
+            help
+                KDE Connect LAN transport 使用的 TCP 监听端口。
+
+        config ZX_KDECONNECT_MAX_DEVICES
+            int "Maximum paired devices"
+            range 1 8
+            default 4
+            help
+                NVS 中最多保存的受信任 KDE Connect 设备数量。
+    endmenu
+
+    menu "电池 (Battery)"
+        config ZX_BAT_ADC_GPIO
+            int "B_ADC (电池电压分压 ADC)"
+            default 1
+            help
+                GPIO 引脚，电池电压分压 ADC 输入。
+                连接: R11(10kΩ)→VBAT、R12(10kΩ)→GND
+                类型: 输入
+
+        config ZX_BAT_DIVIDER_R1
+            int "Battery divider R1 (top resistor, Ω)"
+            default 10000
+            help
+                电池分压电路上拉电阻 R1 阻值（单位 Ω）。
+                连接: VBAT → R1 → ADC → R2 → GND
+
+        config ZX_BAT_DIVIDER_R2
+            int "Battery divider R2 (bottom resistor, Ω)"
+            default 10000
+            help
+                电池分压电路下拉电阻 R2 阻值（单位 Ω）。
+                连接: VBAT → R1 → ADC → R2 → GND
+    endmenu
+
+endmenu
